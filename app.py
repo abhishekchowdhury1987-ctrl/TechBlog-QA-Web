@@ -13,6 +13,7 @@ from flask import (
     redirect,
     render_template,
     request,
+    send_from_directory,
     session,
     url_for,
 )
@@ -244,6 +245,11 @@ def validate_story(form, existing_slug=None, existing_image=None):
     if not story_data["body"] or len(story_data["body"]) > 20000:
         raise ValueError("Story text is required and must be under 20,000 characters.")
     return story_data
+
+
+@app.get("/googledad0e09eee265066.html")
+def google_search_console_verification():
+    return send_from_directory(app.root_path, "googledad0e09eee265066.html")
 
 
 @app.get("/")
